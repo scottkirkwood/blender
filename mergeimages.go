@@ -89,8 +89,12 @@ func checkSizes(images []image.Image, expectEqualFlag bool) error {
 	return nil
 }
 
+func formatFail(format string, args ...interface{}) string {
+	return fmt.Sprintf(format, args...)
+}
+
 func fail(format string, args ...interface{}) {
-	fmt.Fprintf(os.Stderr, format, args)
+	fmt.Fprint(os.Stderr, formatFail(format, args...))
 	os.Exit(-1)
 }
 
